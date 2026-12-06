@@ -248,3 +248,5 @@ dump.rdb
 *.heap
 core
 core.*
+
+.worktrees/
