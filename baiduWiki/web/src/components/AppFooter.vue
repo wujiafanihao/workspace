@@ -1,5 +1,19 @@
 <script setup lang="ts">
-/** 页脚 */
+/** 页脚：展示站点说明和这一次健康探测的文案。 */
+import { onMounted, ref } from 'vue'
+import { getHealth } from '../api/health'
+import { labelForHealth } from '../api/healthStatus'
+
+const healthLabel = ref('系统不可用')
+
+onMounted(async () => {
+  try {
+    const snap = await getHealth()
+    healthLabel.value = labelForHealth(snap.status)
+  } catch {
+    healthLabel.value = labelForHealth('down')
+  }
+})
 </script>
 
 <template>
@@ -7,6 +21,7 @@
     <div class="container footer__inner">
       <p>百科Wiki · 阶段一演示（本地 mock）</p>
       <p>自建词条 · 不接外网 BFF</p>
+      <p data-testid="footer-health">{{ healthLabel }}</p>
     </div>
   </footer>
 </template>
