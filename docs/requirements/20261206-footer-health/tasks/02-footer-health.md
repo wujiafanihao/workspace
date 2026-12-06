@@ -1,6 +1,12 @@
 # 02 页脚读取健康并展示
 
-状态: ready
+状态: done
+
+## 备注
+
+- 测试：`npm test` 3 条绿；`npm run build` 退出码 0
+- 页脚绑定 `data-testid="footer-health"`，失败路径打带 `trace_id` 的 warn 日志
+- 扫描：提交后按 azyasaxi-code-review 扫本次 diff
 
 ## 做什么
 
